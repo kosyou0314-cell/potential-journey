@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>令和8年度 鳥取支部 役員別アクションシート（統合版）</title>
+<style>
+  :root {
+    --green-dark: #1a4731;
+    --green-mid: #2d6a4f;
+    --green-light: #52b788;
+    --green-pale: #d8f3dc;
+    --gold: #b5830a;
+    --gold-pale: #fef9ec;
+    --visit: #0369a1;      /* 訪問美容カラー：青 */
+    --visit-pale: #e0f2fe;
+    --gray-900: #111827;
+    --gray-700: #374151;
+    --gray-500: #6b7280;
+    --gray-300: #d1d5db;
+    --gray-100: #f3f4f6;
+    --white: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Hiragino Sans','Hiragino Kaku Gothic Pro','Yu Gothic','Meiryo',sans-serif;
+    background:#f0f4f1; color:var(--gray-900); font-size:16px; line-height:1.75;
+  }
+
+  /* ===== MODE BAR ===== */
+  .mode-bar {
+    background:var(--green-dark); color:white;
+    padding:10px 20px; display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px; position:sticky; top:0; z-index:300;
+  }
+  .mode-bar-left { font-size:14px; font-weight:900; letter-spacing:1px; }
+  .mode-bar-right { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .mode-btn {
+    padding:7px 16px; border-radius:8px; font-size:12px; font-weight:800;
+    cursor:pointer; border:2px solid rgba(255,255,255,0.5); color:white;
+    background:transparent; transition:all 0.2s; letter-spacing:0.5px;
+  }
+  .mode-btn.active { background:white; color:var(--green-dark); border-color:white; }
+  .edit-btn {
+    padding:7px 16px; border-radius:8px; font-size:12px; font-weight:800;
+    cursor:pointer; border:2px solid #fbbf24; color:#fbbf24;
+    background:transparent; transition:all 0.2s;
+  }
+  .edit-btn.on { background:#fbbf24; color:#1a1a1a; }
+  .save-btn {
+    padding:7px 16px; border-radius:8px; font-size:12px; font-weight:800;
+    cursor:pointer; border:2px solid #6ee7b7; color:#6ee7b7;
+    background:transparent; transition:all 0.2s;
+  }
+  .save-btn:hover { background:#6ee7b7; color:#1a1a1a; }
+  .print-btn {
+    padding:7px 16px; border-radius:8px; font-size:12px; font-weight:800;
+    cursor:pointer; border:2px solid rgba(255,255,255,0.4); color:white;
+    background:transparent; transition:all 0.2s;
+  }
+  .print-btn:hover { background:rgba(255,255,255,0.15); }
+  .mode-label { font-size:11px; padding:3px 10px; border-radius:20px; font-weight:800; letter-spacing:1px; }
+  .mode-label.officer { background:#fbbf24; color:#1a1a1a; }
+  .mode-label.member  { background:#6ee7b7; color:#1a1a1a; }
+  .edit-hint {
+    display:none; background:#fffbeb; border:1px solid #fbbf24;
+    padding:8px 20px; font-size:13px; color:#92400e; font-weight:600; text-align:center;
+  }
+  .edit-hint.show { display:block; }
+
+  /* ===== NAV ===== */
+  nav {
+    background:var(--white); border-bottom:3px solid var(--green-dark);
+    padding:0 20px; display:flex; align-items:center;
+    height:56px; box-shadow:0 2px 8px rgba(0,0,0,0.06);
+    overflow-x:auto; scrollbar-width:none; gap:0;
+  }
+  nav::-webkit-scrollbar { display:none; }
+  .nav-logo { font-size:15px; font-weight:900; color:var(--green-dark); margin-right:20px; white-space:nowrap; }
+  .nav-tab {
+    padding:0 13px; height:56px; display:flex; align-items:center;
+    font-size:12px; font-weight:700; color:var(--gray-500); cursor:pointer;
+    border-bottom:3px solid transparent; margin-bottom:-3px; white-space:nowrap;
+    transition:all 0.2s; border-top:none; border-left:none; border-right:none; background:none;
+  }
+  .nav-tab:hover { color:var(--green-dark); background:var(--green-pale); }
+  .nav-tab.active { color:var(--green-dark); border-bottom:3px solid var(--green-dark); }
+
+  /* ===== HERO ===== */
+  .hero {
+    background:linear-gradient(135deg, var(--green-dark), #2d6a4f 60%, #40916c);
+    color:white; padding:40px 36px; position:relative; overflow:hidden;
+  }
+  .hero::after {
+    content:''; position:absolute; right:-50px; top:-50px;
+    width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,0.05);
+  }
+  .hero-eyebrow { font-size:11px; letter-spacing:4px; font-weight:700; color:var(--green-light); margin-bottom:8px; }
+  .hero h1 { font-size:clamp(22px,3.5vw,36px); font-weight:900; line-height:1.25; margin-bottom:10px; }
+  .hero p { font-size:14px; color:rgba(255,255,255,0.8); max-width:560px; }
+  .hero-badges { display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+  .hero-badge {
+    padding:6px 14px; border-radius:20px; font-size:12px; font-weight:800;
+    letter-spacing:0.5px;
+  }
+  .badge-regular { background:rgba(82,183,136,0.3); color:#d8f3dc; border:1px solid rgba(82,183,136,0.5); }
+  .badge-visit   { background:rgba(3,105,161,0.4); color:#e0f2fe; border:1px solid rgba(3,105,161,0.6); }
+
+  /* ===== PAGES ===== */
+  .page { display:none; max-width:1000px; margin:0 auto; padding:36px 20px 80px; }
+  .page.active { display:block; animation:fadeIn 0.3s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ===== ROLE HEADER ===== */
+  .role-header {
+    background:var(--white); border-radius:16px; border:1px solid var(--gray-300);
+    padding:26px 30px 26px 36px; margin-bottom:18px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05); position:relative; overflow:hidden;
+  }
+  .role-header::before {
+    content:''; position:absolute; left:0; top:0; bottom:0; width:6px;
+    background:var(--green-dark); border-radius:16px 0 0 16px;
+  }
+  .role-number { font-size:11px; font-weight:800; letter-spacing:4px; color:var(--green-mid); margin-bottom:5px; }
+  .role-title { font-size:clamp(20px,2.8vw,30px); font-weight:900; color:var(--green-dark); margin-bottom:16px; }
+  .role-meta { display:flex; flex-wrap:wrap; gap:10px; }
+  .meta-chip { background:var(--gray-100); border-radius:8px; padding:9px 14px; font-size:14px; }
+  .meta-chip .label { font-size:10px; color:var(--gray-500); font-weight:700; letter-spacing:1px; display:block; }
+  .meta-chip .value { font-weight:800; color:var(--gray-900); font-size:14px; }
+  .meta-chip.budget { background:var(--gold-pale); border:1px solid #f0d080; }
+  .meta-chip.budget .value { color:var(--gold); }
+  .meta-chip.visit-chip { background:var(--visit-pale); border:1px solid #7dd3fc; }
+  .meta-chip.visit-chip .value { color:var(--visit); }
+  .badge-star {
+    position:absolute; top:14px; right:14px; background:var(--gold); color:white;
+    font-size:10px; font-weight:800; padding:4px 10px; border-radius:20px;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background:var(--white); border-radius:14px; border:1px solid var(--gray-300);
+    margin-bottom:16px; box-shadow:0 2px 6px rgba(0,0,0,0.04); overflow:hidden;
+  }
+  .card-header {
+    display:flex; align-items:center; gap:10px; padding:14px 20px;
+    border-bottom:1px solid var(--gray-100);
+  }
+  .card-header-icon { font-size:17px; }
+  .card-header-title { font-size:14px; font-weight:800; color:var(--green-dark); }
+  .card-body { padding:18px 20px; }
+  .card-body p { font-size:15px; color:var(--gray-700); line-height:1.8; }
+
+  .initiative-box {
+    background:linear-gradient(135deg,#f0fdf4,#dcfce7); border:1px solid #86efac;
+    border-radius:10px; padding:14px 18px; font-size:14px; color:#15803d; line-height:1.8;
+  }
+
+  /* ===== VISIT TIMELINE ===== */
+  .visit-section {
+    background:linear-gradient(135deg,#f0f9ff,#e0f2fe);
+    border:2px solid #7dd3fc; border-radius:14px; margin-bottom:16px; overflow:hidden;
+  }
+  .visit-header {
+    background:var(--visit); color:white;
+    padding:14px 20px; display:flex; align-items:center; gap:10px;
+  }
+  .visit-header-title { font-size:14px; font-weight:800; letter-spacing:0.5px; }
+  .visit-header-sub { font-size:11px; color:rgba(255,255,255,0.8); margin-top:2px; }
+
+  .timeline-grid {
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:0; padding:0;
+  }
+  .timeline-col {
+    border-right:1px solid #bae6fd; padding:16px; position:relative;
+  }
+  .timeline-col:last-child { border-right:none; }
+  .timeline-month {
+    font-size:11px; font-weight:800; letter-spacing:2px;
+    margin-bottom:10px; padding:4px 10px; border-radius:20px; display:inline-block;
+  }
+  .tm-green  { background:#dcfce7; color:#166534; }
+  .tm-yellow { background:#fef9c3; color:#854d0e; }
+  .tm-blue   { background:#dbeafe; color:#1e3a8a; }
+  .tm-red    { background:#fee2e2; color:#991b1b; }
+  .timeline-tasks { list-style:none; }
+  .timeline-tasks li {
+    font-size:13px; color:var(--gray-700); padding:5px 0;
+    border-bottom:1px solid rgba(186,230,253,0.5);
+    display:flex; gap:6px; align-items:flex-start; line-height:1.6;
+  }
+  .timeline-tasks li:last-child { border-bottom:none; }
+  .tl-dot { width:6px; height:6px; border-radius:50%; background:var(--visit); flex-shrink:0; margin-top:6px; }
+  .tl-budget {
+    margin-top:8px; padding:6px 10px; background:rgba(3,105,161,0.1);
+    border-radius:8px; font-size:12px; font-weight:700; color:var(--visit);
+  }
+  .tl-deadline {
+    background:#fee2e2; border:1px solid #fca5a5; border-radius:8px;
+    padding:6px 10px; font-size:12px; font-weight:800; color:#991b1b; margin-top:8px;
+  }
+
+  /* ===== TODO TABLE ===== */
+  .todo-table { width:100%; border-collapse:collapse; }
+  .todo-table thead tr { background:var(--green-dark); }
+  .todo-table thead th { padding:11px 13px; text-align:left; font-size:11px; font-weight:800; color:white; letter-spacing:2px; }
+  .todo-table tbody tr { border-bottom:1px solid var(--gray-100); transition:background 0.15s; }
+  .todo-table tbody tr:hover { background:#f9fafb; }
+  .todo-table tbody tr:last-child { border-bottom:none; }
+  .todo-table td { padding:13px; font-size:14px; color:var(--gray-700); vertical-align:top; line-height:1.7; }
+  .todo-table td:first-child { width:38px; text-align:center; }
+  .todo-table td:nth-child(2) { width:110px; }
+  .todo-table tr.visit-row { background:linear-gradient(90deg,var(--visit-pale),white); }
+  .todo-table tr.visit-row:hover { background:var(--visit-pale); }
+
+  .cycle-badge { display:inline-block; padding:3px 9px; border-radius:6px; font-size:10px; font-weight:800; white-space:nowrap; }
+  .c-month { background:#dbeafe; color:#1e40af; }
+  .c-week  { background:#fef3c7; color:#92400e; }
+  .c-term  { background:#f3e8ff; color:#6b21a8; }
+  .c-year  { background:#fee2e2; color:#991b1b; }
+  .c-event { background:#d1fae5; color:#065f46; }
+  .c-visit { background:var(--visit-pale); color:var(--visit); border:1px solid #7dd3fc; }
+
+  .todo-check {
+    width:20px; height:20px; border-radius:5px; border:2px solid var(--green-mid);
+    cursor:pointer; appearance:none; -webkit-appearance:none;
+    background:white; transition:all 0.2s; display:block; margin:0 auto;
+  }
+  .todo-check:checked { background:var(--green-mid); border-color:var(--green-mid); }
+
+  /* ===== EDITABLE ===== */
+  [contenteditable="true"] { outline:none; border-radius:4px; padding:1px 4px; margin:-1px -4px; }
+  [contenteditable="true"]:focus { background:#fffde7; box-shadow:0 0 0 2px #fbbf24; }
+  .editing-mode [contenteditable="true"] { background:rgba(251,191,36,0.08); border-bottom:1px dashed #fbbf24; }
+
+  /* ===== BUDGET ONLY ===== */
+  .budget-only { transition:all 0.3s; }
+  body.member-mode .budget-only { display:none !important; }
+
+  /* ===== TWO / THREE COL ===== */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
+  @media (max-width:640px) {
+    .two-col { grid-template-columns:1fr; }
+    .timeline-grid { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:400px) { .timeline-grid { grid-template-columns:1fr; } }
+
+  .insta-box {
+    background:linear-gradient(135deg,#fdf4ff,#fce7f3); border:1px solid #e879f9;
+    border-radius:12px; padding:14px 18px;
+  }
+  .insta-box h4 { font-size:11px; font-weight:800; color:#86198f; letter-spacing:2px; margin-bottom:8px; }
+  .insta-box ul { list-style:none; }
+  .insta-box ul li { font-size:13px; color:#701a75; padding:4px 0; border-bottom:1px solid rgba(232,121,249,0.2); display:flex; gap:6px; align-items:flex-start; }
+  .insta-box ul li:last-child { border-bottom:none; }
+  .insta-box ul li::before { content:'📸'; font-size:12px; flex-shrink:0; }
+
+  .merit-box {
+    background:var(--gold-pale); border:1px solid #f0d080; border-radius:12px; padding:14px 18px;
+  }
+  .merit-box h4 { font-size:11px; font-weight:800; color:var(--gold); letter-spacing:2px; margin-bottom:8px; }
+  .merit-box p { font-size:13px; color:#713f12; line-height:1.8; }
+
+  /* ===== OVERVIEW ===== */
+  .ov-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:13px; margin-top:8px; }
+  .ov-card {
+    background:var(--white); border:1px solid var(--gray-300); border-radius:14px;
+    padding:20px; cursor:pointer; transition:all 0.2s;
+    box-shadow:0 2px 6px rgba(0,0,0,0.04); position:relative; overflow:hidden;
+  }
+  .ov-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:var(--green-dark); }
+  .ov-card:hover { transform:translateY(-3px); border-color:var(--green-mid); box-shadow:0 8px 20px rgba(26,71,49,0.1); }
+  .ov-num { font-size:10px; font-weight:800; color:var(--green-mid); letter-spacing:3px; margin-bottom:4px; }
+  .ov-name { font-size:16px; font-weight:900; color:var(--green-dark); margin-bottom:3px; }
+  .ov-person { font-size:12px; color:var(--gray-500); margin-bottom:8px; }
+  .ov-budget { font-size:12px; font-weight:700; color:var(--gold); }
+  .ov-visit-tag { font-size:10px; font-weight:800; color:var(--visit); background:var(--visit-pale); padding:2px 8px; border-radius:10px; display:inline-block; margin-top:6px; }
+  .ov-arrow { position:absolute; bottom:16px; right:16px; font-size:15px; color:var(--gray-300); }
+
+  .budget-sum-table { width:100%; border-collapse:collapse; margin-top:12px; }
+  .budget-sum-table th { background:var(--green-dark); color:white; padding:10px 13px; font-size:12px; text-align:left; }
+  .budget-sum-table td { padding:10px 13px; font-size:13px; border-bottom:1px solid var(--gray-100); vertical-align:top; }
+  .budget-sum-table tr:last-child td { border-bottom:none; font-weight:900; background:var(--green-pale); }
+  .budget-visit-tag { font-size:10px; background:var(--visit-pale); color:var(--visit); font-weight:800; padding:2px 7px; border-radius:8px; display:inline-block; margin-left:4px; }
+
+  @media print {
+    .mode-bar, nav { display:none !important; }
+    .page { display:block !important; page-break-after:always; padding:12px; }
+    body.member-mode .budget-only { display:none !important; }
+    .timeline-grid { grid-template-columns:repeat(4,1fr) !important; }
+  }
+</style>
+</head>
+<body id="body">
+
+<!-- MODE BAR -->
+<div class="mode-bar">
+  <div class="mode-bar-left">🌸 鳥取支部 役員別アクションシート（統合版）</div>
+  <div class="mode-bar-right">
+    <span id="modeLabel" class="mode-label officer">役員用</span>
+    <button class="mode-btn active" id="btnOfficer" onclick="setMode('officer')">役員用</button>
+    <button class="mode-btn" id="btnMember" onclick="setMode('member')">会員用</button>
+    <button class="edit-btn" id="editBtn" onclick="toggleEdit()">✏️ 編集モード</button>
+    <button class="save-btn" onclick="saveAll()">💾 保存</button>
+    <button class="print-btn" onclick="window.print()">🖨️ 印刷</button>
+  </div>
+</div>
+<div class="edit-hint" id="editHint">✏️ 編集モードON ─ テキストをクリックすると直接編集できます。完了後「保存」を押してください。</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">令和8年度</div>
+  <button class="nav-tab active" onclick="showPage('overview',this)">一覧</button>
+  <button class="nav-tab" onclick="showPage('p1',this)">①支部長</button>
+  <button class="nav-tab" onclick="showPage('p2',this)">②副支部長</button>
+  <button class="nav-tab" onclick="showPage('p3',this)">③会計</button>
+  <button class="nav-tab" onclick="showPage('p4',this)">④経営支援</button>
+  <button class="nav-tab" onclick="showPage('p5',this)">⑤広報</button>
+  <button class="nav-tab" onclick="showPage('p6',this)">⑥育成・教育</button>
+  <button class="nav-tab" onclick="showPage('p7',this)">⑦企画・厚生</button>
+  <button class="nav-tab" onclick="showPage('p8',this)">⑧共済・管理</button>
+  <button class="nav-tab" onclick="showPage('p9',this)">⑨監事</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">TOTTORI BRANCH 令和8年度 統合版</div>
+  <h1>役員別 業務アクションシート<br>＋ 訪問美容インフラ事業</h1>
+  <p>通常業務と訪問美容事業（7月〜2月）を一枚で把握。誰が・いつ・何を・いくらで動くかが一目でわかります。</p>
+  <div class="hero-badges">
+    <span class="hero-badge badge-regular">🌿 通常業務</span>
+    <span class="hero-badge badge-visit">🏥 訪問美容事業（7〜2月）</span>
+  </div>
+</div>
+
+<!-- ===== OVERVIEW ===== -->
+<div id="overview" class="page active">
+  <h2 style="font-size:20px;font-weight:900;color:var(--green-dark);margin-bottom:4px;">役員一覧・予算サマリー</h2>
+  <p style="color:var(--gray-500);font-size:13px;margin-bottom:18px;">カードをクリックすると担当ページへ移動します。<span style="color:var(--visit);font-weight:700;">🏥青色</span>は訪問美容関連予算です。</p>
+
+  <div class="ov-grid">
+    <div class="ov-card" onclick="showPageById('p1')">
+      <div class="ov-num">ROLE 01</div><div class="ov-name">支部長（組織強化兼務）</div>
+      <div class="ov-person">👤 松岡 真 氏</div>
+      <div class="ov-budget budget-only">会議費・組織強化費枠</div>
+      <div class="ov-visit-tag">🏥 定例会主導・全体統括</div><div class="ov-arrow">→</div>
+    </div>
+    <div class="ov-card" onclick="showPageById('p2')">
+      <div class="ov-num">ROLE 02</div><div class="ov-name">副支部長</div>
+      <div class="ov-person">👤 大山 真弓 氏</div>
+      <div class="ov-budget budget-only">班長会 交通費・手当等 48,000円</div>
+      <div class="ov-visit-tag">🏥 訪問美容 全体進行管理</div><div class="ov-arrow">→</div>
+    </div>
+    <div class="ov-card" onclick="showPageById('p3')">
+      <div class="ov-num">ROLE 03</div><div class="ov-name">会計・経理部長</div>
+      <div class="ov-person">👤 畑山 洋子 氏</div>
+      <div class="ov-budget budget-only">本部納付金 約1,650,000円<br>委託 150,000円／慶弔 100,000円</div>
+      <div class="ov-visit-tag">🏥 訪問事業 予算枠管理</div><div class="ov-arrow">→</div>
+    </div>
+    <div class="ov-card" onclick="showPageById('p4')">
+      <div class="ov-num">ROLE 04</div><div class="ov-name">経営支援部長</div>
+      <div class="ov-person">👤 神尾 圭介 氏</div>
+      <div class="ov-budget budget-only">セミナー等 50,000円／管理 15,000円</div>
+      <div class="ov-visit-tag">🏥 教材整備・機材インフラ</div><div class="ov-arrow">→</div>
+    </div>
+    <div class="ov-card" onclick="showPageById('p5')">
+      <div class="ov-num">ROLE 05 ★</div><div class="ov-name">広報・渉外部長</div>
+      <div class="ov-person">👤 上住 潤子 氏</div>
+      <div class="ov-budget budget-only">印刷・渉外費 33,000円</div>
+      <div class="ov-visit-tag">🏥 LINE周知・配信統括</div><div class="ov-arrow">→</div>
+    </div>
+    <div class="ov-card" onclick="showPageById('p6')">
+      <div class="ov-num">ROLE 06</div><div class="ov-name">育成・教育部長</div>
+      <div class="ov-person">👤 浅井 慶子 氏</div>
+      <div class="ov-budget budget-only">研修費 150,000円／本代 280,000円</div>
+      <div class="ov-visit-tag">🏥 講習会 現場事務・受付</div><div class="ov-arrow">→</div>
+    </div>
+    <div class="ov-card" onclick="showPageById('p7')">
+      <div class="ov-num">ROLE 07</div><div class="ov-name">企画・厚生部長</div>
+      <div class="ov-person">👤 桑村 友子 氏</div>
+      <div class="ov-budget budget-only">福利厚生費 450,000円／表彰費 20,000円</div>
+      <div class="ov-arrow">→</div>
+    </div>
+    <div class="ov-card" onclick="showPageById('p8')">
+      <div class="ov-num">ROLE 08</div><div class="ov-name">共済・管理部長</div>
+      <div class="ov-person">👤 西尾 達也 氏</div>
+      <div class="ov-budget budget-only">予算なし</div>
+      <div class="ov-visit-tag">🏥 事故対応・保険ナビ</div><div class="ov-arrow">→</div>
+    </div>
+    <div class="ov-card" onclick="showPageById('p9')">
+      <div class="ov-num">ROLE 09</div><div class="ov-name">監事（2名連動）</div>
+      <div class="ov-person">👤 田中 寿子 氏 ／ 田中 ひとみ 氏</div>
+      <div class="ov-budget budget-only">決算書作成 22,000円／監査会 15,000円</div>
+      <div class="ov-visit-tag">🏥 補助金 監査対応</div><div class="ov-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- 予算サマリー -->
+  <div class="card budget-only" style="margin-top:24px;">
+    <div class="card-header"><span class="card-header-icon">💰</span><span class="card-header-title">令和8年度 予算サマリー（通常＋訪問美容事業）</span></div>
+    <div class="card-body" style="padding:0;">
+      <table class="budget-sum-table">
+        <thead><tr><th>役職</th><th>担当者</th><th>通常業務 予算</th><th>訪問美容事業 関連</th></tr></thead>
+        <tbody>
+          <tr><td>①支部長</td><td>松岡 真</td><td>会議費・組織強化費枠</td><td>定例会主導・全体統括（追加費用なし）</td></tr>
+          <tr><td>②副支部長</td><td>大山 真弓</td><td>班長会 交通費・手当 48,000円</td><td>立ち上げ会議設定・全体進行管理（追加費用なし）</td></tr>
+          <tr><td>③会計・経理</td><td>畑山 洋子</td><td>本部納付金 約1,650,000円<br>会計委託 150,000円<br>慶弔費 100,000円</td><td>講師謝礼・会場費の振込処理<br>補助金領収書の完全管理</td></tr>
+          <tr><td>④経営支援</td><td>神尾 圭介</td><td>セミナー等 50,000円<br>管理費 15,000円</td><td>教材・動画のGoogleドライブ整備<br>機材インフラ手配（既存費用内）</td></tr>
+          <tr><td>⑤広報・渉外</td><td>上住 潤子</td><td>印刷・渉外費 33,000円</td><td>説明会・講習会の LINE一斉配信（追加費用なし）</td></tr>
+          <tr><td>⑥育成・教育</td><td>浅井 慶子</td><td>研修費 150,000円<br>本代 280,000円</td><td>講習会場費（丸由等）・講師謝礼<br>（研修費150,000円枠内で運用）</td></tr>
+          <tr><td>⑦企画・厚生</td><td>桑村 友子</td><td>福利厚生費 450,000円<br>TMバス補助 150,000円<br>表彰費 20,000円</td><td>（訪問美容事業との直接関連なし）</td></tr>
+          <tr><td>⑧共済・管理</td><td>西尾 達也</td><td>予算なし</td><td>訪問先トラブル時の保険対応ナビ（追加費用なし）</td></tr>
+          <tr><td>⑨監事</td><td>田中 寿子・ひとみ</td><td>決算書作成 22,000円<br>監査会開催 15,000円</td><td>補助金に関する決算・領収書の突合監査（3月）</td></tr>
+          <tr><td colspan="2"><strong>合計（概算）</strong></td><td><strong>約2,700,000円超</strong></td><td>訪問美容事業は既存予算枠内で運用</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== P1 支部長 ===== -->
+<div id="p1" class="page">
+  <div class="role-header">
+    <div class="role-number">ROLE 01 — 組織強化部長兼務</div>
+    <div class="role-title" contenteditable="false">支部長</div>
+    <div class="role-meta">
+      <div class="meta-chip"><span class="label">担当者</span><span class="value" contenteditable="false">松岡 真 氏</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">予算</span><span class="value" contenteditable="false">会議費・組織強化費枠</span></div>
+      <div class="meta-chip visit-chip budget-only"><span class="label">訪問美容 追加予算</span><span class="value" contenteditable="false">追加費用なし（定例会主導のみ）</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-header-icon">📋</span><span class="card-header-title">基本役割</span></div>
+    <div class="card-body"><p contenteditable="false">支部全体の統括、各会議（定例執行部会・班長会）の主催および議事進行、総会での事業計画・議案承認。全体の最終意思決定。</p></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-header-icon">🚀</span><span class="card-header-title">これから新しくやること</span></div>
+    <div class="card-body"><div class="initiative-box" contenteditable="false">未加入サロンへの積極的なアプローチによる「新規加入5軒」の達成。各部が提出するスプレッドシートの進捗を毎月チェックし、業務の偏りをなくす。</div></div>
+  </div>
+
+  <!-- 通常 ToDo -->
+  <div class="card">
+    <div class="card-header"><span class="card-header-icon">✅</span><span class="card-header-title">通常業務 ToDoリスト</span></div>
+    <div class="card-body" style="padding:0;">
+      <table class="todo-table">
+        <thead><tr><th>完</th><th>サイクル</th><th>やること</th><th class="budget-only" style="width:160px;">予算・費用</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-month">毎月</span></td><td contenteditable="false">定例執行部会の開催日を確定し、1週間前までに広報部へLINE配信を依頼する。</td><td class="budget-only" contenteditable="false" style="font-size:12px;color:var(--gray-500);">会議費枠内</td></tr>
+          <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-month">毎月</span></td><td contenteditable="false">定例会当日の議長を務め、各部長のToDo進捗を1分ずつ報告させる。</td><td class="budget-only" contenteditable="false" style="font-size:12px;color:var(--gray-500);">—</td></tr>
+          <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-term">年6回</span></td><td contenteditable="false">班長会の開催を招集。各班長が正しく動けているか、副支部長と連携して確認する。</td><td class="budget-only" contenteditable="false" style="font-size:12px;color:var(--gray-500);">会議費枠内</td></tr>
+          <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-week">随時</span></td><td contenteditable="false">地域の未加入美容室の情報が入ったら、経営支援部と連携してメリット資料を携え訪問・勧誘する。</td><td class="budget-only" contenteditable="false" style="font-size:12px;color:var(--gray-500);">組織強化費枠</td></tr>
+          <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-year">年度末</span></td><td contenteditable="false">総会に向けて「事業報告書」および「次年度事業計画書」の原案を作成し、監事の監査を受ける。</td><td class="budget-only" contenteditable="false" style="font-size:12px;color:var(--gray-500);">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 訪問美容タイムライン -->
+  <div class="visit-section">
+    <div class="visit-header">
+      <span style="font-size:20px;">🏥</span>
+      <div><div class="visit-header-title">訪問美容インフラ事業 月別スケジュール（支部長）</div><div class="visit-header-sub">定例会主導・全体統括 ／ 追加費用なし</div></div>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-col">
+        <div class="timeline-month tm-green">🟢 7月【立ち上げ】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">定例会での訪問美容事業 進捗管理を開始</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">全体統括と最終意思決定（副支部長の進行を承認）</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">未加入サロンへのアプローチ方針を確認</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-yellow">🟡 8〜9月【仲間集め】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">定例会での進捗チェック（各部長から1分報告）</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">必要に応じ、未加入店への訪問・勧誘同行</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-blue">🔵 10〜1月【運用期】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">定例会での進捗チェック（継続）</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">年6回 班長会での現場意見確認</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">問題発生時の最終意思決定</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-red">🔴 2月【実績報告】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">大山・事務局と連携し「事業報告書原案」の作成・承認</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">補助金確定手続きの最終承認</span></li>
+        </ul>
+        <div class="tl-deadline">⚠️ 2月末 絶対厳守</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="insta-box"><h4>📱 INSTAGRAM での役割</h4><ul><li contenteditable="false">会議でのGOサイン発言（提案の正式承認）</li><li contenteditable="false">支部長メッセージを年1〜2回投稿（広報部が代筆）</li><li contenteditable="false">訪問美容事業の成果報告コメント提供</li></ul></div>
+    <div class="merit-box"><h4>💡 自分のサロンへのメリット</h4><p contenteditable="false">支部長として地域で顔が広まる。訪問美容事業が軌道に乗れば組合員の副収入創出につながり、新規加入も増える。</p></div>
+  </div>
+</div>
+
+<!-- ===== P2 副支部長 ===== -->
+<div id="p2" class="page">
+  <div class="role-header">
+    <div class="role-number">ROLE 02</div>
+    <div class="role-title" contenteditable="false">副支部長</div>
+    <div class="role-meta">
+      <div class="meta-chip"><span class="label">担当者</span><span class="value" contenteditable="false">大山 真弓 氏</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">通常予算</span><span class="value" contenteditable="false">班長会 交通費・手当等 48,000円</span></div>
+      <div class="meta-chip visit-chip budget-only"><span class="label">訪問美容 追加予算</span><span class="value" contenteditable="false">追加費用なし（全体進行管理）</span></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">📋</span><span class="card-header-title">基本役割</span></div><div class="card-body"><p contenteditable="false">支部長のバックアップ、支部長不在時の定例会や各種イベントでの進行代理・サポート業務全般。</p></div></div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">🚀</span><span class="card-header-title">これから新しくやること</span></div><div class="card-body"><div class="initiative-box" contenteditable="false">「LINE連絡網」における既読スルー・未返信の徹底フォロー。役員・班長間の風通しを良くし、連絡の滞りをゼロにする。</div></div></div>
+  <div class="card">
+    <div class="card-header"><span class="card-header-icon">✅</span><span class="card-header-title">通常業務 ToDoリスト</span></div>
+    <div class="card-body" style="padding:0;"><table class="todo-table">
+      <thead><tr><th>完</th><th>サイクル</th><th>やること</th><th class="budget-only" style="width:160px;">予算・費用</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-month">毎月</span></td><td contenteditable="false">定例執行部会に出席し、支部長の議事進行をサポート。決定事項をメモする。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-week">随時</span></td><td contenteditable="false">「役員LINE」「班長LINE」に連絡が流れた際、2日以上未既読や返信がないメンバーを特定する。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-week">随時</span></td><td contenteditable="false">返信がないメンバーへ、個別LINEまたは電話で「〇〇の件、確認できた？」と優しくフォローを入れる。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-term">年6回</span></td><td contenteditable="false">班長会において、班長から集まる「現場の困りごとや意見」を聞き取り、支部長に報告する。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">交通費・手当 48,000円</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="visit-section">
+    <div class="visit-header">
+      <span style="font-size:20px;">🏥</span>
+      <div><div class="visit-header-title">訪問美容インフラ事業 月別スケジュール（副支部長）</div><div class="visit-header-sub">全体進行管理・立ち上げ窓口 ／ 追加費用なし</div></div>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-col">
+        <div class="timeline-month tm-green">🟢 7月【立ち上げ】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">★ 立ち上げ窓口として西川さんとの第1回会議（Zoom等）を設定</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">完成Notion教材・動画等の共有を受け神尾氏へ連携</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">全体スケジュールを役員に周知</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-yellow">🟡 8〜9月【仲間集め】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">説明会・講習会の全体進捗管理</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">西川さんとの定例進捗すり合わせ（月1回）</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">未返信メンバーへの個別フォロー</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-blue">🔵 10〜1月【運用期】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">システム（torip）の稼働状況確認</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">LINE連絡網の未返信メンバーへの個別フォロー</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">各部の進捗を定例会で集約・報告</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-red">🔴 2月【実績報告】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">支部長・事務局の「事業報告書・補助金確定手続き」を全面バックアップ</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">各部からの実績データを集約・整理</span></li>
+        </ul>
+        <div class="tl-deadline">⚠️ 2月末 絶対厳守</div>
+      </div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="insta-box"><h4>📱 INSTAGRAM での役割</h4><ul><li contenteditable="false">会議前の根回し・合意形成</li><li contenteditable="false">各部長への素材提出リマインド</li><li contenteditable="false">訪問美容の活動報告コンテンツの企画</li></ul></div>
+    <div class="merit-box"><h4>💡 自分のサロンへのメリット</h4><p contenteditable="false">訪問美容の仕組みが整えば、自店スタッフの新たな収入源・スキルアップの機会になる。組合活動が自店の価値向上に直結する。</p></div>
+  </div>
+</div>
+
+<!-- ===== P3 会計 ===== -->
+<div id="p3" class="page">
+  <div class="role-header">
+    <div class="role-number">ROLE 03</div>
+    <div class="role-title" contenteditable="false">会計・経理部長</div>
+    <div class="role-meta">
+      <div class="meta-chip"><span class="label">担当者</span><span class="value" contenteditable="false">畑山 洋子 氏</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">本部納付金</span><span class="value" contenteditable="false">約1,650,000円</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">会計委託費</span><span class="value" contenteditable="false">150,000円</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">慶弔費</span><span class="value" contenteditable="false">100,000円</span></div>
+      <div class="meta-chip visit-chip budget-only"><span class="label">訪問事業 会場費等振込</span><span class="value" contenteditable="false">研修費 150,000円枠内で処理</span></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">📋</span><span class="card-header-title">基本役割</span></div><div class="card-body"><p contenteditable="false">組合費（賦課金）の通帳記帳と確認、日々の現預金の出納管理、領収書や請求書のファイリングと保管。慶弔費の出金一元管理。</p></div></div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">🚀</span><span class="card-header-title">これから新しくやること</span></div><div class="card-body"><div class="initiative-box" contenteditable="false">外部の会計委託先との毎月のデータ連携（月次化）による決算の早期化。各部長からの支払い申請に対し、ネットバンキング等を用いて迅速に振込手続きを行う体制の確立。慶弔費窓口を会計・経理に一元化する。</div></div></div>
+  <div class="card">
+    <div class="card-header"><span class="card-header-icon">✅</span><span class="card-header-title">通常業務 ToDoリスト</span></div>
+    <div class="card-body" style="padding:0;"><table class="todo-table">
+      <thead><tr><th>完</th><th>サイクル</th><th>やること</th><th class="budget-only" style="width:160px;">予算・費用</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-month">毎月</span></td><td contenteditable="false">毎月10日前後に通帳を記帳し、83軒の組合員からの会費が正しく引き落とされているかチェックする。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-month">毎月</span></td><td contenteditable="false">本部へ支払うべき毎月の納付金を、期日までに指定口座へインターネットバンキング等で送金する。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">本部納付金 約1,650,000円/年</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-month">毎月</span></td><td contenteditable="false">その月の領収書・請求書を整理し、「会計業務外部委託」へデータを引き渡して処理を依頼する。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">委託費 150,000円/年</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-week">随時</span></td><td contenteditable="false">他部署から回ってきた「競技会補助金」「慶弔金」「イベント実費」の申請書を確認し、速やかに出金・振込を行う。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">慶弔費 100,000円枠</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-year">年度末</span></td><td contenteditable="false">外部委託先が作成した確定決算書・通帳原本・領収書ファイルを準備し、3月の監査会で監事の審査を受ける。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="visit-section">
+    <div class="visit-header">
+      <span style="font-size:20px;">🏥</span>
+      <div><div class="visit-header-title">訪問美容インフラ事業 月別スケジュール（会計・経理部長）</div><div class="visit-header-sub">予算枠管理・振込処理・補助金領収書管理</div></div>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-col">
+        <div class="timeline-month tm-green">🟢 7月【立ち上げ】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">事業に関わる初期経費（講師謝礼・講習費等）の予算枠確認</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">研修費150,000円枠内での配分計画を確認</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 確認：研修費 150,000円枠</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-yellow">🟡 8〜9月【仲間集め】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">教育部等から回ってきた講習会場費・レンタル費等の迅速な振込手続き</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">領収書の受取・ファイリング（補助金申請用）</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 会場費等：研修費枠内で処理</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-blue">🔵 10〜1月【運用期】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">toripシステムからの売上分配確認</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">外部委託先への会計データ引き渡し（月次処理）</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">訪問美容関連の全領収書を月次で整理・保管</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 月次処理：委託費枠内</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-red">🔴 2月【実績報告】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">本補助金に関する全領収書・請求書を確定させ、3月の監査会用原本を完全準備</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">補助金確定申請に必要な会計書類を整備</span></li>
+        </ul>
+        <div class="tl-deadline">⚠️ 2月末 書類完全準備</div>
+      </div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="insta-box"><h4>📱 INSTAGRAM での役割</h4><ul><li contenteditable="false">Instagram運用にかかる費用の予算管理</li><li contenteditable="false">訪問美容事業の受注入金確認・広報部への報告</li></ul></div>
+    <div class="merit-box"><h4>💡 自分のサロンへのメリット</h4><p contenteditable="false">訪問美容事業が活発になれば組合全体の収益が上がり、慶弔費や共済のサポートも充実する。補助金を正確に管理することで組合の信頼性が高まる。</p></div>
+  </div>
+</div>
+
+<!-- ===== P4 経営支援 ===== -->
+<div id="p4" class="page">
+  <div class="role-header">
+    <div class="role-number">ROLE 04</div>
+    <div class="role-title" contenteditable="false">経営支援部長</div>
+    <div class="role-meta">
+      <div class="meta-chip"><span class="label">担当者</span><span class="value" contenteditable="false">神尾 圭介 氏</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">経営相談・セミナー</span><span class="value" contenteditable="false">50,000円</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">管理費</span><span class="value" contenteditable="false">15,000円</span></div>
+      <div class="meta-chip visit-chip budget-only"><span class="label">訪問事業 教材・機材整備</span><span class="value" contenteditable="false">管理費 15,000円枠内</span></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">📋</span><span class="card-header-title">基本役割</span></div><div class="card-body"><p contenteditable="false">組合員からの経営・資金繰り・労務などの法律・経営面に関する相談の一次受付窓口。Googleドライブ等のデジタルインフラ管理。</p></div></div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">🚀</span><span class="card-header-title">これから新しくやること</span></div><div class="card-body"><div class="initiative-box" contenteditable="false">「鳥取県よろず支援拠点」など外部専門機関とのパイプ強化。助成金・補助金セミナー開催時の会場（丸由百貨店等）の機材・インフラ完全手配。組合用Googleドライブの整理整頓。</div></div></div>
+  <div class="card">
+    <div class="card-header"><span class="card-header-icon">✅</span><span class="card-header-title">通常業務 ToDoリスト</span></div>
+    <div class="card-body" style="padding:0;"><table class="todo-table">
+      <thead><tr><th>完</th><th>サイクル</th><th>やること</th><th class="budget-only" style="width:160px;">予算・費用</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-month">毎月</span></td><td contenteditable="false">定例会に出席し、今月組合員から経営相談や助成金セミナーに関する要望・意見がなかったかを報告する。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-week">随時</span></td><td contenteditable="false">組合員から「助成金を使いたい」「融資を受けたい」等の相談があれば、よろず支援拠点の専門家へ連絡し繋ぐ。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">セミナー費 50,000円枠</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-term">年数回</span></td><td contenteditable="false">支部でセミナーを行う際、講師（中小企業診断士等）の控え室準備やプロジェクター等の機材チェックを前日までに行う。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">管理費 15,000円枠</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-month">月間</span></td><td contenteditable="false">役員全員が使う「Googleドライブ」のフォルダが散らかっていないか確認し、古い資料の整理やアクセス権の設定を行う。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="visit-section">
+    <div class="visit-header">
+      <span style="font-size:20px;">🏥</span>
+      <div><div class="visit-header-title">訪問美容インフラ事業 月別スケジュール（経営支援部長）</div><div class="visit-header-sub">教材整備・機材インフラ・デジタル補佐 ／ 管理費 15,000円枠内</div></div>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-col">
+        <div class="timeline-month tm-green">🟢 7月【立ち上げ】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">★ 教育部長サポート：西川さんからのNotion教材・動画を「支部共有Googleドライブ」へ整理・格納</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">フォルダ構成を整備し、全役員がアクセスできる状態にする</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 管理費枠 15,000円内</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-yellow">🟡 8〜9月【仲間集め】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">講習会前日までにプロジェクター・音響・オンライン接続環境の完全な動作確認</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">会場（丸由百貨店等）の機材セッティングを担当</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 管理費枠 15,000円内</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-blue">🔵 10〜1月【運用期】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">Googleドライブ内の訪問美容関連フォルダの整理整頓・アクセス権管理</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">支部PCのバックアップ・セキュリティ維持</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-red">🔴 2月【実績報告】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">3月予定の次年度（2年目）の事業実施審査会に向け、よろず支援拠点等との調整</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">デジタルデータの整理・報告書用資料準備</span></li>
+        </ul>
+        <div class="tl-deadline">⚠️ 次年度審査会 準備</div>
+      </div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="insta-box"><h4>📱 INSTAGRAM での役割</h4><ul><li contenteditable="false">助成金・補助金セミナーの開催告知素材を広報部へ提供</li><li contenteditable="false">GoogleドライブのInstagram素材フォルダ整理</li><li contenteditable="false">訪問美容の教材・事例写真のドライブ整備</li></ul></div>
+    <div class="merit-box"><h4>💡 自分のサロンへのメリット</h4><p contenteditable="false">よろず支援拠点との連携で、自店の経営相談も優先的に受けられる。訪問美容事業のデジタル整備スキルが自店のDX推進にも活かせる。</p></div>
+  </div>
+</div>
+
+<!-- ===== P5 広報 ===== -->
+<div id="p5" class="page">
+  <div class="role-header">
+    <div class="role-number">ROLE 05 ★ 組織の命線</div>
+    <div class="role-title" contenteditable="false">広報・渉外部長</div>
+    <div class="role-meta">
+      <div class="meta-chip"><span class="label">担当者</span><span class="value" contenteditable="false">上住 潤子 氏</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">印刷費・渉外費</span><span class="value" contenteditable="false">33,000円</span></div>
+      <div class="meta-chip visit-chip budget-only"><span class="label">訪問事業 配信</span><span class="value" contenteditable="false">追加費用なし（LINE配信統括）</span></div>
+    </div>
+    <div class="badge-star">★ 命線</div>
+  </div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">📋</span><span class="card-header-title">基本役割</span></div><div class="card-body"><p contenteditable="false">政治連盟・美容学校後援会・全美互助会からの各種案内文書の受付窓口。総会資料などの印刷手配。公式LINEの配信マスター。</p></div></div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">🚀</span><span class="card-header-title">これから新しくやること</span></div><div class="card-body"><div class="initiative-box" contenteditable="false">鳥取支部公式LINEアカウントの配信マスターとなり、全組合員へ正確な情報を届ける。他部署からの配信依頼を箇条書きに編集し、班長連絡網とも連動させて周知漏れをゼロにする。※慶弔費等の渉外窓口は会計・経理部長へ移管。広報は情報発信に専念。</div></div></div>
+  <div class="card">
+    <div class="card-header"><span class="card-header-icon">✅</span><span class="card-header-title">通常業務 ToDoリスト</span></div>
+    <div class="card-body" style="padding:0;"><table class="todo-table">
+      <thead><tr><th>完</th><th>サイクル</th><th>やること</th><th class="budget-only" style="width:160px;">予算・費用</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-week">随時</span></td><td contenteditable="false">他部署からLINE配信の依頼が来たら、「日時・場所・会費・締切・窓口」の5点を確認する。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-week">随時</span></td><td contenteditable="false">上記5点をスマホで見やすい箇条書きに編集し、公式LINEで全組合員へ一斉送信する。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-week">随時</span></td><td contenteditable="false">配信と同時に「役員・班長LINEグループ」にも同じ文面を流し、班長から組合員へのクチコミ伝達を促す。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-term">年数回</span></td><td contenteditable="false">「全美本の購読アンケート」をLINE機能等で作成・配信し、回収した回答結果を集計して定例会で発表する。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">印刷費枠 33,000円</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-term">年数回</span></td><td contenteditable="false">外部団体（政治連盟等）から案内が届いたら、すぐに会計部長へ回して振込を依頼する。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="visit-section">
+    <div class="visit-header">
+      <span style="font-size:20px;">🏥</span>
+      <div><div class="visit-header-title">訪問美容インフラ事業 月別スケジュール（広報・渉外部長）</div><div class="visit-header-sub">LINE周知徹底・配信統括 ／ 追加費用なし</div></div>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-col">
+        <div class="timeline-month tm-green">🟢 7月【立ち上げ】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">★ LINE周知徹底：班長LINEへの協力要請＆87名全体LINEへ事業メリット周知配信</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">大山からの依頼文を受取り、見やすく編集して配信</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-yellow">🟡 8〜9月【仲間集め】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">「県内3エリア・計7回開催の説明会」の日程・案内を公式LINEから一斉配信</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">参加申込の締切・窓口を明記した配信文を作成</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-blue">🔵 10〜1月【運用期】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">利用促進や希望サロン追加募集案内を必要に応じて公式LINE配信</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">Instagram投稿と連動した訪問美容PRを定期実施</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-red">🔴 2月【実績報告】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">LINE配信履歴・会員アンケートの回答結果などのデータを抽出・集約</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">実績報告書用の広報活動データをまとめて提出</span></li>
+        </ul>
+        <div class="tl-deadline">⚠️ 配信データ集約完了</div>
+      </div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="insta-box"><h4>📱 INSTAGRAM での役割（最重要）</h4><ul><li contenteditable="false">各部長から素材を受け取り、Canvaでデザイン統一して投稿</li><li contenteditable="false">訪問美容バナー（アクアブルー）を定期投稿</li><li contenteditable="false">週1〜2回の投稿ペースを維持。DMへの一次返信</li><li contenteditable="false">フォロワー数・リーチ数を月次で定例会報告</li></ul></div>
+    <div class="merit-box"><h4>💡 自分のサロンへのメリット</h4><p contenteditable="false">投稿に自店の施術写真を使うことで組合アカウントが無料PR媒体になる。訪問美容の周知で自店の認知度も同時に上がる。</p></div>
+  </div>
+</div>
+
+<!-- ===== P6 育成・教育 ===== -->
+<div id="p6" class="page">
+  <div class="role-header">
+    <div class="role-number">ROLE 06</div>
+    <div class="role-title" contenteditable="false">育成・教育部長</div>
+    <div class="role-meta">
+      <div class="meta-chip"><span class="label">担当者</span><span class="value" contenteditable="false">浅井 慶子 氏</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">研修費</span><span class="value" contenteditable="false">150,000円</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">本代（全美本）</span><span class="value" contenteditable="false">280,000円</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">外部指導</span><span class="value" contenteditable="false">0円</span></div>
+      <div class="meta-chip visit-chip budget-only"><span class="label">訪問事業 講習会場費等</span><span class="value" contenteditable="false">研修費 150,000円枠内</span></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">📋</span><span class="card-header-title">基本役割</span></div><div class="card-body"><p contenteditable="false">毎月届く業界誌「全美本（ゼンビ）」の仕分けと組合員への流通管理。技術研修会の企画。</p></div></div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">🚀</span><span class="card-header-title">これから新しくやること</span></div><div class="card-body"><div class="initiative-box" contenteditable="false">訪問美容の標準手順や最新トレンド技術の研修会を年数回実施（研修費150,000円活用）。「ネクストジェネレーション活動」として20〜40代の若手サロン経営者・スタッフが繋がれるSNS活用交流会などの新企画を立ち上げる。デジタル負担は神尾氏がサポート。</div></div></div>
+  <div class="card">
+    <div class="card-header"><span class="card-header-icon">✅</span><span class="card-header-title">通常業務 ToDoリスト</span></div>
+    <div class="card-body" style="padding:0;"><table class="todo-table">
+      <thead><tr><th>完</th><th>サイクル</th><th>やること</th><th class="budget-only" style="width:160px;">予算・費用</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-month">毎月</span></td><td contenteditable="false">「全美本」が支部に届いたら、速やかに各班へ届くよう手配する。広報部と連携して購読不要・必要の声を追う。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">本代 280,000円/年</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-term">年数回</span></td><td contenteditable="false">研修会のテーマを決め、講師の手配、会場の予約（丸由百貨店等）を行う。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">研修費 150,000円枠</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-event">開催1ヶ月前</span></td><td contenteditable="false">広報部長（上住氏）に対し、研修会の案内文章（日時・場所・受講費・締切）を渡し、LINE配信を依頼する。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-event">開催当日</span></td><td contenteditable="false">会場で受付を行い、受講費の回収・司会進行・終了後のアンケート回収をして会計部へお金を渡す。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-week">随時</span></td><td contenteditable="false">ネクストジェネレーション（若手会）のLINEグループを作り、年1〜2回の情報交換ミーティングを企画する。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="visit-section">
+    <div class="visit-header">
+      <span style="font-size:20px;">🏥</span>
+      <div><div class="visit-header-title">訪問美容インフラ事業 月別スケジュール（育成・教育部長）</div><div class="visit-header-sub">現場事務・受付に特化 ／ 研修費 150,000円枠内</div></div>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-col">
+        <div class="timeline-month tm-green">🟢 7月【立ち上げ】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">大山・西川・神尾との第1回会議（Zoom）に出席</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">講習内容やスケジュールの全体像を把握</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">デジタル教材は神尾氏が整理してくれるので内容確認のみ</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-yellow">🟡 8〜9月【仲間集め】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">★ 現場事務に特化：手順に沿って説明会・講習会の会場予約（丸由等）を実施</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">広報部への配信依頼（日時・場所・受講費・締切を渡すだけ）</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">当日の受付・集金・司会・アンケート回収</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 会場費等：研修費 150,000円枠内</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-blue">🔵 10〜1月【運用期】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">講習会修了会員サロンへのフォロー連絡</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">受講完了者リストの更新（神尾氏のドライブに保存）</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">追加募集がある場合の広報部への配信依頼</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-red">🔴 2月【実績報告】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">今期実施した全講習会の実績（開催回数・参加者数・アンケート結果）をまとめて報告書提出</span></li>
+        </ul>
+        <div class="tl-deadline">⚠️ 講習実績報告 提出</div>
+      </div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="insta-box"><h4>📱 INSTAGRAM での役割</h4><ul><li contenteditable="false">研修会・講習会の様子写真を撮影して広報部へ送付</li><li contenteditable="false">訪問美容講習の参加者コメント素材の収集</li><li contenteditable="false">若手会員の「技術紹介」投稿の企画・素材収集</li></ul></div>
+    <div class="merit-box"><h4>💡 自分のサロンへのメリット</h4><p contenteditable="false">訪問美容講習に自店スタッフを参加させることで新たな技術習得・副収入の機会が生まれる。採用PRにも直結する。</p></div>
+  </div>
+</div>
+
+<!-- ===== P7 企画・厚生 ===== -->
+<div id="p7" class="page">
+  <div class="role-header">
+    <div class="role-number">ROLE 07</div>
+    <div class="role-title" contenteditable="false">企画・厚生部長</div>
+    <div class="role-meta">
+      <div class="meta-chip"><span class="label">担当者</span><span class="value" contenteditable="false">桑村 友子 氏</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">福利厚生費</span><span class="value" contenteditable="false">450,000円</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">TMバス補助（内数）</span><span class="value" contenteditable="false">150,000円</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">表彰費</span><span class="value" contenteditable="false">20,000円</span></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">📋</span><span class="card-header-title">基本役割</span></div><div class="card-body"><p contenteditable="false">組合員向けの親睦イベント（バスツアーや新年会など）の企画立案。組合員の慶弔事（お祝い・お見舞い）や表彰の取りまとめ。</p></div></div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">🚀</span><span class="card-header-title">これから新しくやること</span></div><div class="card-body"><div class="initiative-box" contenteditable="false">TMモード全国発表会へのバス代補助事業（150,000円枠）のスマートな運営、および高満足度な新年会のプロデュース（福利厚生費450,000円枠内）。競技会補助金申請をデジタル（LINE経由等）でも受け付けられるよう窓口をわかりやすくする。</div></div></div>
+  <div class="card">
+    <div class="card-header"><span class="card-header-icon">✅</span><span class="card-header-title">通常業務 ToDoリスト</span></div>
+    <div class="card-body" style="padding:0;"><table class="todo-table">
+      <thead><tr><th>完</th><th>サイクル</th><th>やること</th><th class="budget-only" style="width:160px;">予算・費用</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-term">秋（8〜9月）</span></td><td contenteditable="false">TMモード発表会行きのバス会社へ見積をとり、ルートと車内調達品（お茶等）を手配する。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">バス補助 150,000円</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-term">冬（11〜12月）</span></td><td contenteditable="false">新年会の会場（ホテル等）を仮予約し、会費を計算。広報部にLINEでの参加者募集を依頼する。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">福利厚生費枠内</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-event">イベント当日</span></td><td contenteditable="false">受付での会費徴収・座席割り・当日の司会進行やお土産の配布をスムーズに行う。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-week">随時</span></td><td contenteditable="false">組合員から競技会補助の申請が入ったら、内容を確認して会計部長へ回す。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-year">年度末</span></td><td contenteditable="false">今年度の支部表彰の対象者（永年勤続等）を選定し、執行部会へ推薦・承認を得て賞品を手配する。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">表彰費 20,000円</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="two-col">
+    <div class="insta-box"><h4>📱 INSTAGRAM での役割</h4><ul><li contenteditable="false">バスツアー・新年会の様子写真を撮影して広報部へ送付</li><li contenteditable="false">イベント後の「参加レポート」テキストを作成して広報部へ提供</li><li contenteditable="false">表彰式の様子の撮影・素材提供（受賞者確認後）</li></ul></div>
+    <div class="merit-box"><h4>💡 自分のサロンへのメリット</h4><p contenteditable="false">楽しそうなイベント投稿が増えることで「活発な組合」の印象が広まり、自店スタッフの参加モチベーションが上がる。</p></div>
+  </div>
+</div>
+
+<!-- ===== P8 共済・管理 ===== -->
+<div id="p8" class="page">
+  <div class="role-header">
+    <div class="role-number">ROLE 08</div>
+    <div class="role-title" contenteditable="false">共済・管理部長</div>
+    <div class="role-meta">
+      <div class="meta-chip"><span class="label">担当者</span><span class="value" contenteditable="false">西尾 達也 氏</span></div>
+      <div class="meta-chip" style="background:#f3f4f6;border-radius:8px;padding:9px 14px;"><span style="font-size:10px;color:var(--gray-500);font-weight:700;letter-spacing:1px;display:block;">通常予算</span><span style="font-weight:800;color:#9ca3af;">なし（共済業務中心）</span></div>
+      <div class="meta-chip visit-chip budget-only"><span class="label">訪問事業 保険対応</span><span class="value" contenteditable="false">追加費用なし（既存保険制度活用）</span></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">📋</span><span class="card-header-title">基本役割</span></div><div class="card-body"><p contenteditable="false">美容組合の賠償責任補償制度（サロンでの施術事故保険）や、各種共済制度の加入案内・手続き。組合が所有するパソコン等のハードウェア維持。</p></div></div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">🚀</span><span class="card-header-title">これから新しくやること</span></div><div class="card-body"><div class="initiative-box" contenteditable="false">「万が一、お客様の服を汚した、皮膚トラブルが起きた」という際に組合員が焦らないよう、初期対応マニュアル（相談手順）を明確化して周知する。訪問美容事業における施術事故リスクの事前シミュレーションも実施。</div></div></div>
+  <div class="card">
+    <div class="card-header"><span class="card-header-icon">✅</span><span class="card-header-title">通常業務 ToDoリスト</span></div>
+    <div class="card-body" style="padding:0;"><table class="todo-table">
+      <thead><tr><th>完</th><th>サイクル</th><th>やること</th><th class="budget-only" style="width:160px;">予算・費用</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-term">年1回</span></td><td contenteditable="false">賠償責任保険・共済の一斉更新時期に合わせて、案内チラシを広報部経由でLINE配信し、加入・更新を促す。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-week">随時</span></td><td contenteditable="false">組合員から「施術事故が起きてしまった」と連絡があった場合、保険会社への報告手順を丁寧にナビゲートする。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-month">月間</span></td><td contenteditable="false">支部用パソコンのバックアップ状況確認、セキュリティソフトの更新を行う。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="visit-section">
+    <div class="visit-header">
+      <span style="font-size:20px;">🏥</span>
+      <div><div class="visit-header-title">訪問美容インフラ事業 月別スケジュール（共済・管理部長）</div><div class="visit-header-sub">事故対応・保険ナビ ／ 追加費用なし（既存保険制度を活用）</div></div>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-col">
+        <div class="timeline-month tm-green">🟢 7月【立ち上げ】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">訪問美容に伴う「施術事故」の想定されるトラブル対策のシミュレーション実施</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">初期対応マニュアル（相談手順）の作成・周知</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-yellow">🟡 8〜9月【仲間集め】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">★ 安心のバックアップ：講習会当日、参加サロンへ「施術事故対応・賠償責任保険活用手順」を周知</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">保険適用範囲の確認・Q&Aを配布</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-blue">🔵 10〜1月【運用期】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">万が一、訪問先でトラブルが発生した際の保険会社への速やかな報告ナビゲート</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">月1回、事故発生状況を定例会で報告</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-red">🔴 2月【実績報告】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">期間中の訪問事故発生「ゼロ件」の最終報告（または発生時の処理結果）をまとめて提出</span></li>
+        </ul>
+        <div class="tl-deadline">⚠️ 事故件数 最終報告</div>
+      </div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="insta-box"><h4>📱 INSTAGRAM での役割</h4><ul><li contenteditable="false">「保険・共済バナー」用の啓発テキスト（Q&A形式）を年1〜2回作成して広報部へ提供</li><li contenteditable="false">訪問美容の安全性・安心感をアピールする投稿素材の提供</li></ul></div>
+    <div class="merit-box"><h4>💡 自分のサロンへのメリット</h4><p contenteditable="false">訪問美容の保険知識が深まり、自店のリスク管理も強化できる。「安全な組合」のイメージが広まれば新規加入者が増える。</p></div>
+  </div>
+</div>
+
+<!-- ===== P9 監事 ===== -->
+<div id="p9" class="page">
+  <div class="role-header">
+    <div class="role-number">ROLE 09 — 2名連動</div>
+    <div class="role-title" contenteditable="false">監事</div>
+    <div class="role-meta">
+      <div class="meta-chip"><span class="label">担当者</span><span class="value" contenteditable="false">田中 寿子 氏 ／ 田中 ひとみ 氏</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">決算書作成</span><span class="value" contenteditable="false">22,000円</span></div>
+      <div class="meta-chip budget budget-only"><span class="label">監査会開催</span><span class="value" contenteditable="false">15,000円</span></div>
+      <div class="meta-chip visit-chip budget-only"><span class="label">訪問事業 補助金監査</span><span class="value" contenteditable="false">監査会費 37,000円枠内</span></div>
+    </div>
+  </div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">📋</span><span class="card-header-title">基本役割</span></div><div class="card-body"><p contenteditable="false">年度末に、会計部長が作成した決算書・通帳の原本・全ての領収書ファイルが一致しているかを第三者の視点で厳しく確認する。</p></div></div>
+  <div class="card"><div class="card-header"><span class="card-header-icon">🚀</span><span class="card-header-title">これから新しくやること</span></div><div class="card-body"><div class="initiative-box" contenteditable="false">単にお金の計算を合わせるだけでなく、各部が予算枠（研修費150,000円、福利厚生費450,000円等）を計画通りに有効活用できたか、このマニュアルのToDoが実行されていたかも合わせて見守る。訪問美容事業の補助金に関する決算・領収書の突合監査も担当。</div></div></div>
+  <div class="card">
+    <div class="card-header"><span class="card-header-icon">✅</span><span class="card-header-title">通常業務 ToDoリスト</span></div>
+    <div class="card-body" style="padding:0;"><table class="todo-table">
+      <thead><tr><th>完</th><th>サイクル</th><th>やること</th><th class="budget-only" style="width:160px;">予算・費用</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-year">年度末（3月）</span></td><td contenteditable="false">会計部長から監査会の開催通知を受け取り、2名揃って監査会場に出席する。</td><td class="budget-only" style="font-size:12px;color:var(--gold);font-weight:700;" contenteditable="false">決算書作成 22,000円<br>監査会開催 15,000円</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-year">年度末（3月）</span></td><td contenteditable="false">決算書と、通帳の残高、領収書・請求書の金額が1円のズレもなく正しく処理されているかを突合・確認する。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-year">年度末（3月）</span></td><td contenteditable="false">適正に処理されていることを確認後、「監査報告書」に2名連名で署名し、実印を捺印する。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+        <tr><td><input type="checkbox" class="todo-check"></td><td><span class="cycle-badge c-event">総会当日</span></td><td contenteditable="false">支部総会に出席し、全組合員の前で「会計および事業執行が適正であったこと」を監査報告として読み上げる。</td><td class="budget-only" style="font-size:12px;color:var(--gray-500);" contenteditable="false">—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="visit-section">
+    <div class="visit-header">
+      <span style="font-size:20px;">🏥</span>
+      <div><div class="visit-header-title">訪問美容インフラ事業 月別スケジュール（監事）</div><div class="visit-header-sub">補助金 監査対応 ／ 監査会費 37,000円枠内</div></div>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-col">
+        <div class="timeline-month tm-green">🟢 7月【立ち上げ】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">通常の監査業務を並行、定例会での進捗見守り</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-yellow">🟡 8〜9月【仲間集め】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">通常の監査業務を並行、定例会での進捗見守り</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-blue">🔵 10〜1月【運用期】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">通常の監査業務を並行、定例会での進捗見守り</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">各部の予算執行状況を随時確認</span></li>
+        </ul>
+        <div class="tl-budget budget-only">💰 追加費用：なし</div>
+      </div>
+      <div class="timeline-col">
+        <div class="timeline-month tm-red">🔴 2月〜3月【監査】</div>
+        <ul class="timeline-tasks">
+          <li><span class="tl-dot"></span><span contenteditable="false">会計部長（畑山 洋子）作成の補助金に関する決算・領収書の突合監査（3月監査会）</span></li>
+          <li><span class="tl-dot"></span><span contenteditable="false">「監査報告書」に2名連名で署名・実印を捺印</span></li>
+        </ul>
+        <div class="tl-deadline">⚠️ 3月 監査会 必須出席</div>
+      </div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="insta-box"><h4>📱 INSTAGRAM での役割</h4><ul><li contenteditable="false">総会・監査報告の透明性をアピールするテキスト素材の提供（年1回）</li><li contenteditable="false">「財務が適正に管理された組合」という信頼発信への協力</li></ul></div>
+    <div class="merit-box"><h4>💡 自分のサロンへのメリット</h4><p contenteditable="false">組合の財務が健全に保たれることで会員全員が安心して活動できる。訪問美容事業の補助金が適正に執行されれば次年度の事業継続にもつながる。</p></div>
+  </div>
+</div>
+
+<script>
+  let editMode = false;
+
+  function showPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 120, behavior: 'smooth' });
+  }
+  function showPageById(id) {
+    const tabs = document.querySelectorAll('.nav-tab');
+    const ids = ['overview','p1','p2','p3','p4','p5','p6','p7','p8','p9'];
+    const i = ids.indexOf(id);
+    showPage(id, i >= 0 ? tabs[i] : null);
+  }
+
+  function setMode(mode) {
+    const body = document.getElementById('body');
+    const label = document.getElementById('modeLabel');
+    const bO = document.getElementById('btnOfficer');
+    const bM = document.getElementById('btnMember');
+    if (mode === 'officer') {
+      body.classList.remove('member-mode');
+      label.textContent = '役員用'; label.className = 'mode-label officer';
+      bO.classList.add('active'); bM.classList.remove('active');
+    } else {
+      body.classList.add('member-mode');
+      label.textContent = '会員用'; label.className = 'mode-label member';
+      bM.classList.add('active'); bO.classList.remove('active');
+    }
+  }
+
+  function toggleEdit() {
+    editMode = !editMode;
+    const btn = document.getElementById('editBtn');
+    const hint = document.getElementById('editHint');
+    document.querySelectorAll('[contenteditable]').forEach(el => {
+      el.setAttribute('contenteditable', editMode ? 'true' : 'false');
+    });
+    document.body.classList.toggle('editing-mode', editMode);
+    btn.classList.toggle('on', editMode);
+    btn.textContent = editMode ? '✏️ 編集中…' : '✏️ 編集モード';
+    hint.classList.toggle('show', editMode);
+  }
+
+  function saveAll() {
+    const data = {};
+    document.querySelectorAll('[contenteditable]').forEach((el, i) => { data['el_' + i] = el.innerHTML; });
+    localStorage.setItem('tottori_integrated', JSON.stringify(data));
+    const checks = {};
+    document.querySelectorAll('.todo-check').forEach((cb, i) => { checks['cb_' + i] = cb.checked; });
+    localStorage.setItem('tottori_integrated_checks', JSON.stringify(checks));
+    const btn = document.querySelector('.save-btn');
+    const orig = btn.textContent;
+    btn.textContent = '✅ 保存完了';
+    btn.style.background = '#6ee7b7'; btn.style.color = '#1a1a1a';
+    setTimeout(() => { btn.textContent = orig; btn.style.background = ''; btn.style.color = ''; }, 2000);
+  }
+
+  window.addEventListener('load', () => {
+    const saved = localStorage.getItem('tottori_integrated');
+    if (saved) {
+      const data = JSON.parse(saved);
+      document.querySelectorAll('[contenteditable]').forEach((el, i) => {
+        if (data['el_' + i] !== undefined) el.innerHTML = data['el_' + i];
+      });
+    }
+    const savedChecks = localStorage.getItem('tottori_integrated_checks');
+    if (savedChecks) {
+      const checks = JSON.parse(savedChecks);
+      document.querySelectorAll('.todo-check').forEach((cb, i) => {
+        if (checks['cb_' + i] !== undefined) cb.checked = checks['cb_' + i];
+      });
+    }
+  });
+
+  document.addEventListener('change', e => {
+    if (e.target.classList.contains('todo-check')) saveAll();
+  });
+</script>
+</body>
+</html>
